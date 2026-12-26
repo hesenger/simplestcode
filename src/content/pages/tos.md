@@ -29,4 +29,4 @@ We may update these terms. Changes will be reflected by the "Last updated" date.
 
 ## Contact
 
-For questions about these terms, contact us at **legal@simplestcode.io**.
+For questions about these terms, contact us at **contact@simplestcode.io**.

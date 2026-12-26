@@ -31,4 +31,4 @@ If this policy changes, we will update the "Last updated" date at the top. We en
 
 ## Contact
 
-If you have questions about this policy, contact us at **privacy@simplestcode.io**.
+If you have questions about this policy, contact us at **contact@simplestcode.io**.

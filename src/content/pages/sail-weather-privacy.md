@@ -33,4 +33,4 @@ If this policy changes, the date at the top changes too.
 
 ## Contact
 
-Questions about privacy: **privacy@simplestcode.io**
+Questions about privacy: **contact@simplestcode.io**
