@@ -9,7 +9,7 @@ Sail Weather **does not collect any personal data**. There is no account, no adv
 
 ## Your location
 
-The app asks for your location only while it is open, to show the forecast where you are. The exact position is used and saved **only on your device**. You can refuse it or turn it off at any time in the iOS Settings, and deleting the app deletes everything it saved.
+The app asks for your location only while it is open, to show the forecast where you are. The exact position is used and saved **only on your device**. You can refuse it or turn it off at any time in your device's settings, and deleting the app deletes everything it saved.
 
 ## What goes over the internet
 

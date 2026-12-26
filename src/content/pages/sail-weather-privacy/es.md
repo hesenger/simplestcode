@@ -9,7 +9,7 @@ Vela y Tiempo **no recoge ningún dato personal**. No hay cuenta, anuncios, esta
 
 ## Tu ubicación
 
-La app pide tu ubicación solo mientras está abierta, para mostrar el pronóstico donde estás. La posición exacta se usa y se guarda **solo en tu dispositivo**. Puedes rechazarla o desactivarla en cualquier momento en los Ajustes de iOS, y al borrar la app se borra todo lo que guardó.
+La app pide tu ubicación solo mientras está abierta, para mostrar el pronóstico donde estás. La posición exacta se usa y se guarda **solo en tu dispositivo**. Puedes rechazarla o desactivarla en cualquier momento en los ajustes del dispositivo, y al borrar la app se borra todo lo que guardó.
 
 ## Lo que pasa por internet
 

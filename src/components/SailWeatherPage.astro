@@ -10,22 +10,23 @@ type Props = {
   description: string;
   question: string;
   summary: string;
-  /** What the pictures show: now, the next hours, dark mode and the iPad. */
-  alts: [string, string, string, string];
+  /** What the pictures show: the photo, now, the next hours, dark mode, offline and the iPad. */
+  alts: [string, string, string, string, string, string];
 };
 
 const { language, description, question, summary, alts } = Astro.props;
 const { name } = LANGUAGES[language];
 
 const images = import.meta.glob<{ default: ImageMetadata }>(
-  "/src/assets/images/sail-weather/*/*.png",
+  "/src/assets/images/sail-weather/*/*.{png,jpg}",
   { eager: true }
 );
 const picture = (file: string) =>
-  images[`/src/assets/images/sail-weather/${language}/${file}.png`].default;
-const phones = ["iphone-light", "iphone-hours", "iphone-dark"].map(
-  (file, index) => ({ src: picture(file), alt: alts[index] })
-);
+  images[`/src/assets/images/sail-weather/${language}/${file}`].default;
+const phones = ["light", "hours", "dark", "offline"].map((shot, index) => ({
+  src: picture(`iphone-${shot}.png`),
+  alt: alts[index + 1],
+}));
 ---
 
 <SailWeatherLayout language={language} title={name} description={description}>
@@ -43,15 +44,24 @@ const phones = ["iphone-light", "iphone-hours", "iphone-dark"].map(
     </div>
   </div>
 
-  <div class="mb-10 grid grid-cols-3 gap-3 sm:gap-6">
+  <Image
+    src={picture("header.jpg")}
+    alt={alts[0]}
+    widths={[480, 960, 1472]}
+    sizes="(min-width: 768px) 736px, 95vw"
+    loading="eager"
+    fetchpriority="high"
+    class="mb-6 h-auto w-full rounded-xl"
+  />
+
+  <div class="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
     {
       phones.map(phone => (
         <Image
           src={phone.src}
           alt={phone.alt}
           widths={[240, 480, 720]}
-          sizes="(min-width: 768px) 230px, 30vw"
-          loading="eager"
+          sizes="(min-width: 768px) 172px, (min-width: 640px) 23vw, 46vw"
           class="border-border h-auto w-full rounded-xl border sm:rounded-3xl"
         />
       ))
@@ -61,8 +71,8 @@ const phones = ["iphone-light", "iphone-hours", "iphone-dark"].map(
   <div class="app-prose max-w-none">
     <slot />
     <Image
-      src={picture("ipad")}
-      alt={alts[3]}
+      src={picture("ipad-maps.png")}
+      alt={alts[5]}
       widths={[480, 960, 1440]}
       sizes="(min-width: 768px) 736px, 95vw"
       class="h-auto w-full rounded-xl"

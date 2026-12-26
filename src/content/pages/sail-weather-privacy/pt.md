@@ -9,7 +9,7 @@ O Vela e Tempo **não coleta nenhum dado pessoal**. Não há conta, anúncios, e
 
 ## Sua localização
 
-O app pede sua localização só enquanto está aberto, para mostrar a previsão onde você está. A posição exata é usada e salva **somente no seu aparelho**. Você pode recusar ou desligar a qualquer momento nos Ajustes do iOS, e apagar o app apaga tudo o que ele salvou.
+O app pede sua localização só enquanto está aberto, para mostrar a previsão onde você está. A posição exata é usada e salva **somente no seu aparelho**. Você pode recusar ou desligar a qualquer momento nos ajustes do aparelho, e apagar o app apaga tudo o que ele salvou.
 
 ## O que passa pela internet
 
