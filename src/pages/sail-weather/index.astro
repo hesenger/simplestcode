@@ -140,6 +140,45 @@ const phones = [
         warnings too.
       </p>
 
+      <h2 id="how-it-works">How it works</h2>
+      <p>
+        For the curious: everything behind the forecast is open, and our server
+        only stores files.
+      </p>
+      <ol>
+        <li>
+          <strong>Open data.</strong> ECMWF runs its weather and wave models four
+          times a day. Open-Meteo publishes the results as open data, in files that
+          cover the whole planet.
+        </li>
+        <li>
+          <strong>A small Go program.</strong> It runs on a schedule on GitHub Actions,
+          looks for a new run and reads only the parts of those files it needs. It
+          cuts the coasts into regions of 2 by 2 degrees, with a point every 0.1 degree
+          and the next 72 hours.
+        </li>
+        <li>
+          <strong>Public files.</strong> The result is about 400 small files, 36 MB
+          in total, stored on Cloudflare R2. A new run only becomes visible when all
+          of its files are there.
+        </li>
+        <li>
+          <strong>The app.</strong> It downloads only the regions around you, a few
+          hundred kilobytes, and keeps them on your device.
+        </li>
+      </ol>
+      <p>
+        The files are public, with no key and no sign-up:{" "}
+        <a href="https://sailweather-data.simplestcode.io/v1/index.json">
+          index.json</a
+        >{" "}
+        lists the latest run. The program and the description of the format are on{
+          " "
+        }
+        <a href="https://github.com/hesenger/sail-weather-data">GitHub</a>. Use
+        them in your own project, and credit Open-Meteo and ECMWF.
+      </p>
+
       <h2 id="support">Support</h2>
       <p>
         Questions, problems or ideas:{" "}
