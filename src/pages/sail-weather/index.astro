@@ -1,206 +1,146 @@
 ---
-import { Image } from "astro:assets";
-import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/Header.astro";
-import Breadcrumb from "@/components/Breadcrumb.astro";
-import Main from "@/components/Main.astro";
-import Footer from "@/components/Footer.astro";
-import config from "@/config";
-import icon from "@/assets/images/sail-weather/icon.png";
-import now from "@/assets/images/sail-weather/iphone-light.png";
-import hours from "@/assets/images/sail-weather/iphone-hours.png";
-import night from "@/assets/images/sail-weather/iphone-dark.png";
-import ipad from "@/assets/images/sail-weather/ipad.png";
-
-const phones = [
-  { src: now, alt: "Wind and gust now, with the boat on the map" },
-  { src: hours, alt: "Wind, gust, rain and waves for the next hours" },
-  { src: night, alt: "The same screen in dark mode" },
-];
+import SailWeatherPage from "@/components/SailWeatherPage.astro";
 ---
 
-<Layout
-  title={`Sail Weather | ${config.site.title}`}
+<SailWeatherPage
+  language="en"
   description="Is this weekend good for sailing? Wind, rain and waves around your boat. Open weather data made easy: free, no subscription, and nothing about you is collected."
-  ogImage="/sail-weather-og.jpg"
+  question="Is this weekend good for sailing?"
+  summary="Wind, rain and waves around your boat, on iPhone and iPad. Free. Coming soon to the App Store."
+  alts={[
+    "Wind and gust now, with the boat on the map",
+    "Wind, gust, rain and waves for the next hours",
+    "The same screen in dark mode",
+    "Sail Weather on iPad, with the map and the forecast side by side",
+  ]}
 >
-  <Header />
+  <h2>Public data, made easy</h2>
+  <p>
+    Some of the best weather models in the world are run by public institutions,
+    and their data is open to everyone. It is just not easy to read. Sail
+    Weather is a simple and practical way to reach it: no subscription, no
+    price, nothing to unlock.
+  </p>
 
-  <Breadcrumb />
+  <h2>Decide before you cast off</h2>
+  <p>
+    Open the app, look at the wind, the rain and the waves for the next two
+    days, and decide if it is a good time to go. That is all it does.
+  </p>
 
-  <Main pageTitle="Sail Weather">
-    <div class="mb-8 flex items-center gap-5">
-      <Image
-        src={icon}
-        alt="Sail Weather icon"
-        width={96}
-        height={96}
-        class="size-20 shrink-0 rounded-[22%] sm:size-24"
-      />
-      <div>
-        <p class="text-lg font-medium">Is this weekend good for sailing?</p>
-        <p class="text-foreground/70 mt-1">
-          Wind, rain and waves around your boat, on iPhone and iPad. Free.
-          Coming soon to the App Store.
-        </p>
-      </div>
-    </div>
+  <h2>Nothing about you</h2>
+  <ul>
+    <li>We do not collect, store or share anything about you</li>
+    <li>No account, no ads, no analytics, no tracking</li>
+    <li>Your exact position stays on your device</li>
+    <li>
+      The app talks to a single server, only to download the forecast of the
+      whole region around you
+    </li>
+  </ul>
+  <p>
+    The details are in the{" "}
+    <a href="/sail-weather/privacy/">privacy policy</a>.
+  </p>
 
-    <div class="mb-10 grid grid-cols-3 gap-3 sm:gap-6">
-      {
-        phones.map(phone => (
-          <Image
-            src={phone.src}
-            alt={phone.alt}
-            widths={[240, 480, 720]}
-            sizes="(min-width: 768px) 230px, 30vw"
-            loading="eager"
-            class="border-border h-auto w-full rounded-xl border sm:rounded-3xl"
-          />
-        ))
+  <h2>Easy to read on deck</h2>
+  <p>
+    Big numbers for wind and gust, colored by strength. A bright, high contrast
+    screen for the sun and a dark one for the night. One short line for each
+    thing that changes: when the wind rises, when it turns, when it rains.
+  </p>
+
+  <h2>Ready when the signal is not</h2>
+  <p>
+    The map and the last forecast live on your device, so the app opens at once,
+    even without internet. It updates by itself when there is a connection and
+    always shows how old the forecast is.
+  </p>
+
+  <h2>Beside your charts</h2>
+  <p>
+    On iPad, keep it next to your navigation app. Sail Weather is only about the
+    weather: it has no charts, depths or routes.
+  </p>
+
+  <Fragment slot="after-ipad">
+    <h2>Where and how</h2>
+    <ul>
+      <li>
+        Coasts of Brazil, the United States (without Alaska and Hawaii) and
+        Europe
+      </li>
+      <li>Wind, gust, rain, wave height and period, hour by hour</li>
+      <li>
+        Around your boat, or anywhere on these coasts: touch and hold the map
+      </li>
+      <li>Knots, meters and millimeters</li>
+      <li>In English, Spanish and Brazilian Portuguese</li>
+      <li>iPhone and iPad with iOS 26 or later</li>
+    </ul>
+
+    <h2>Know the limits</h2>
+    <p>
+      A forecast is an estimate, and the sea can be different. The model has one
+      point about every 9 km, so it does not see small bays and local gusts, and
+      waves inside sheltered water may be wrong. The app helps you decide, but
+      it cannot tell you that it is safe to go: check the official warnings too.
+    </p>
+
+    <h2 id="how-it-works">How it works</h2>
+    <p>
+      For the curious: everything behind the forecast is open, and our server
+      only stores files.
+    </p>
+    <ol>
+      <li>
+        <strong>Open data.</strong> ECMWF runs its weather and wave models four times
+        a day. Open-Meteo publishes the results as open data, in files that cover
+        the whole planet.
+      </li>
+      <li>
+        <strong>A small Go program.</strong> It runs on a schedule on GitHub Actions,
+        looks for a new run and reads only the parts of those files it needs. It cuts
+        the coasts into regions of 2 by 2 degrees, with a point every 0.1 degree and
+        the next 72 hours.
+      </li>
+      <li>
+        <strong>Public files.</strong> The result is about 400 small files, 36 MB
+        in total, stored on Cloudflare R2. A new run only becomes visible when all
+        of its files are there.
+      </li>
+      <li>
+        <strong>The app.</strong> It downloads only the regions around you, a few
+        hundred kilobytes, and keeps them on your device.
+      </li>
+    </ol>
+    <p>
+      The files are public, with no key and no sign-up:{" "}
+      <a href="https://sailweather-data.simplestcode.io/v1/index.json">
+        index.json</a
+      >{" "}
+      lists the latest run. The program and the description of the format are on{
+        " "
       }
-    </div>
+      <a href="https://github.com/hesenger/sail-weather">GitHub</a>. Use them in
+      your own project, and credit Open-Meteo and ECMWF.
+    </p>
 
-    <div class="app-prose max-w-none">
-      <h2>Public data, made easy</h2>
-      <p>
-        Some of the best weather models in the world are run by public
-        institutions, and their data is open to everyone. It is just not easy to
-        read. Sail Weather is a simple and practical way to reach it: no
-        subscription, no price, nothing to unlock.
-      </p>
+    <h2 id="support">Support</h2>
+    <p>
+      Questions, problems or ideas:{" "}
+      <a href="mailto:contact@simplestcode.io">contact@simplestcode.io</a>
+    </p>
 
-      <h2>Decide before you cast off</h2>
-      <p>
-        Open the app, look at the wind, the rain and the waves for the next two
-        days, and decide if it is a good time to go. That is all it does.
-      </p>
-
-      <h2>Nothing about you</h2>
-      <ul>
-        <li>We do not collect, store or share anything about you</li>
-        <li>No account, no ads, no analytics, no tracking</li>
-        <li>Your exact position stays on your device</li>
-        <li>
-          The app talks to a single server, only to download the forecast of the
-          whole region around you
-        </li>
-      </ul>
-      <p>
-        The details are in the{" "}
-        <a href="/sail-weather/privacy/">privacy policy</a>.
-      </p>
-
-      <h2>Easy to read on deck</h2>
-      <p>
-        Big numbers for wind and gust, colored by strength. A bright, high
-        contrast screen for the sun and a dark one for the night. One short line
-        for each thing that changes: when the wind rises, when it turns, when it
-        rains.
-      </p>
-
-      <h2>Ready when the signal is not</h2>
-      <p>
-        The map and the last forecast live on your device, so the app opens at
-        once, even without internet. It updates by itself when there is a
-        connection and always shows how old the forecast is.
-      </p>
-
-      <h2>Beside your charts</h2>
-      <p>
-        On iPad, keep it next to your navigation app. Sail Weather is only about
-        the weather: it has no charts, depths or routes.
-      </p>
-      <Image
-        src={ipad}
-        alt="Sail Weather on iPad, with the map and the forecast side by side"
-        widths={[480, 960, 1440]}
-        sizes="(min-width: 768px) 736px, 95vw"
-        class="h-auto w-full rounded-xl"
-      />
-
-      <h2>Where and how</h2>
-      <ul>
-        <li>
-          Coasts of Brazil, the United States (without Alaska and Hawaii) and
-          Europe
-        </li>
-        <li>Wind, gust, rain, wave height and period, hour by hour</li>
-        <li>
-          Around your boat, or anywhere on these coasts: touch and hold the map
-        </li>
-        <li>Knots, meters and millimeters</li>
-        <li>In English, Spanish and Brazilian Portuguese</li>
-        <li>iPhone and iPad with iOS 26 or later</li>
-      </ul>
-
-      <h2>Know the limits</h2>
-      <p>
-        A forecast is an estimate, and the sea can be different. The model has
-        one point about every 9 km, so it does not see small bays and local
-        gusts, and waves inside sheltered water may be wrong. The app helps you
-        decide, but it cannot tell you that it is safe to go: check the official
-        warnings too.
-      </p>
-
-      <h2 id="how-it-works">How it works</h2>
-      <p>
-        For the curious: everything behind the forecast is open, and our server
-        only stores files.
-      </p>
-      <ol>
-        <li>
-          <strong>Open data.</strong> ECMWF runs its weather and wave models four
-          times a day. Open-Meteo publishes the results as open data, in files that
-          cover the whole planet.
-        </li>
-        <li>
-          <strong>A small Go program.</strong> It runs on a schedule on GitHub Actions,
-          looks for a new run and reads only the parts of those files it needs. It
-          cuts the coasts into regions of 2 by 2 degrees, with a point every 0.1 degree
-          and the next 72 hours.
-        </li>
-        <li>
-          <strong>Public files.</strong> The result is about 400 small files, 36 MB
-          in total, stored on Cloudflare R2. A new run only becomes visible when all
-          of its files are there.
-        </li>
-        <li>
-          <strong>The app.</strong> It downloads only the regions around you, a few
-          hundred kilobytes, and keeps them on your device.
-        </li>
-      </ol>
-      <p>
-        The files are public, with no key and no sign-up:{" "}
-        <a href="https://sailweather-data.simplestcode.io/v1/index.json">
-          index.json</a
-        >{" "}
-        lists the latest run. The program and the description of the format are on{
-          " "
-        }
-        <a href="https://github.com/hesenger/sail-weather">GitHub</a>. Use them
-        in your own project, and credit Open-Meteo and ECMWF.
-      </p>
-
-      <h2 id="support">Support</h2>
-      <p>
-        Questions, problems or ideas:{" "}
-        <a href="mailto:contact@simplestcode.io">contact@simplestcode.io</a>
-      </p>
-
-      <h2>Credits</h2>
-      <p>
-        Forecast from ECMWF, through the open data of{" "}
-        <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0), cut out
-        for this app by an{" "}
-        <a href="https://github.com/hesenger/sail-weather"
-          >open source program</a
-        >. Map data ©{" "}
-        <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
-        contributors (ODbL), by Protomaps.
-      </p>
-    </div>
-  </Main>
-
-  <Footer />
-</Layout>
+    <h2>Credits</h2>
+    <p>
+      Forecast from ECMWF, through the open data of{" "}
+      <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0), cut out for
+      this app by an{" "}
+      <a href="https://github.com/hesenger/sail-weather">open source program</a
+      >. Map data ©{" "}
+      <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
+      contributors (ODbL), by Protomaps.
+    </p>
+  </Fragment>
+</SailWeatherPage>

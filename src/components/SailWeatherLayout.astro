@@ -1,0 +1,86 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+import { LANGUAGES, pageURL, type Language } from "@/utils/sailWeather";
+
+type Props = {
+  language: Language;
+  /** Path after /sail-weather/, the same in every language. */
+  page?: string;
+  title: string;
+  description?: string;
+  class?: string;
+};
+
+const {
+  language,
+  page = "",
+  title,
+  description,
+  class: className,
+} = Astro.props;
+const languages = Object.keys(LANGUAGES) as Language[];
+const absolute = (path: string) => new URL(path, Astro.site).href;
+---
+
+<Layout
+  title={`${title} | ${config.site.title}`}
+  description={description}
+  ogImage={language === "en"
+    ? "/sail-weather-og.jpg"
+    : `/sail-weather-og-${language}.jpg`}
+  lang={LANGUAGES[language].tag}
+>
+  <Fragment slot="head">
+    {
+      languages.map(other => (
+        <link
+          rel="alternate"
+          hreflang={LANGUAGES[other].tag}
+          href={absolute(pageURL(other, page))}
+        />
+      ))
+    }
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={absolute(pageURL("en", page))}
+    />
+  </Fragment>
+  <Header />
+
+  {language === "en" && <Breadcrumb />}
+
+  <nav class="app-layout mt-4" aria-label="Language">
+    <ul class="flex flex-wrap gap-x-4">
+      {
+        languages.map(other => (
+          <li>
+            <a
+              href={pageURL(other, page)}
+              lang={LANGUAGES[other].tag}
+              hreflang={LANGUAGES[other].tag}
+              aria-current={other === language ? "page" : undefined}
+              class:list={[
+                "inline-block py-2 hover:underline",
+                other === language ? "font-semibold" : "opacity-80",
+              ]}
+            >
+              {LANGUAGES[other].label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <Main pageTitle={title} class={className}>
+    <slot />
+  </Main>
+
+  <Footer />
+</Layout>

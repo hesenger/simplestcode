@@ -1,0 +1,72 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import SailWeatherLayout from "@/components/SailWeatherLayout.astro";
+import { LANGUAGES, type Language } from "@/utils/sailWeather";
+import icon from "@/assets/images/sail-weather/icon.png";
+
+type Props = {
+  language: Language;
+  description: string;
+  question: string;
+  summary: string;
+  /** What the pictures show: now, the next hours, dark mode and the iPad. */
+  alts: [string, string, string, string];
+};
+
+const { language, description, question, summary, alts } = Astro.props;
+const { name } = LANGUAGES[language];
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/images/sail-weather/*/*.png",
+  { eager: true }
+);
+const picture = (file: string) =>
+  images[`/src/assets/images/sail-weather/${language}/${file}.png`].default;
+const phones = ["iphone-light", "iphone-hours", "iphone-dark"].map(
+  (file, index) => ({ src: picture(file), alt: alts[index] })
+);
+---
+
+<SailWeatherLayout language={language} title={name} description={description}>
+  <div class="mb-8 flex items-center gap-5">
+    <Image
+      src={icon}
+      alt=""
+      width={96}
+      height={96}
+      class="size-20 shrink-0 rounded-[22%] sm:size-24"
+    />
+    <div>
+      <p class="text-lg font-medium">{question}</p>
+      <p class="text-foreground/70 mt-1">{summary}</p>
+    </div>
+  </div>
+
+  <div class="mb-10 grid grid-cols-3 gap-3 sm:gap-6">
+    {
+      phones.map(phone => (
+        <Image
+          src={phone.src}
+          alt={phone.alt}
+          widths={[240, 480, 720]}
+          sizes="(min-width: 768px) 230px, 30vw"
+          loading="eager"
+          class="border-border h-auto w-full rounded-xl border sm:rounded-3xl"
+        />
+      ))
+    }
+  </div>
+
+  <div class="app-prose max-w-none">
+    <slot />
+    <Image
+      src={picture("ipad")}
+      alt={alts[3]}
+      widths={[480, 960, 1440]}
+      sizes="(min-width: 768px) 736px, 95vw"
+      class="h-auto w-full rounded-xl"
+    />
+    <slot name="after-ipad" />
+  </div>
+</SailWeatherLayout>

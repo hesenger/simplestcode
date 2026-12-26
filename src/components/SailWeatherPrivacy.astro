@@ -1,0 +1,27 @@
+---
+import { getEntry, render } from "astro:content";
+import SailWeatherLayout from "@/components/SailWeatherLayout.astro";
+import type { Language } from "@/utils/sailWeather";
+
+type Props = { language: Language };
+
+const { language } = Astro.props;
+const id = `sail-weather-privacy/${language}`;
+const entry = await getEntry("pages", id);
+
+if (!entry) {
+  throw new Error(`Missing content entry: ${id}`);
+}
+
+const { Content } = await render(entry);
+---
+
+<SailWeatherLayout
+  language={language}
+  page="privacy/"
+  title={entry.data.title}
+  description={entry.data.description}
+  class="app-prose"
+>
+  <Content />
+</SailWeatherLayout>

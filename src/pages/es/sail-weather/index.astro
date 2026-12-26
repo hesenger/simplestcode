@@ -1,0 +1,137 @@
+---
+import SailWeatherPage from "@/components/SailWeatherPage.astro";
+---
+
+<SailWeatherPage
+  language="es"
+  description="¿Este fin de semana es bueno para navegar? Viento, lluvia y olas alrededor de tu barco. Datos abiertos del tiempo, fáciles de usar: gratis, sin suscripción y sin recoger nada sobre ti."
+  question="¿Este fin de semana es bueno para navegar?"
+  summary="Viento, lluvia y olas alrededor de tu barco, en iPhone y iPad. Gratis. Próximamente en la App Store."
+  alts={[
+    "Viento y racha ahora, con el barco en el mapa",
+    "Viento, racha, lluvia y olas de las próximas horas",
+    "La misma pantalla en modo oscuro",
+    "Vela y Tiempo en el iPad, con el mapa y el pronóstico lado a lado",
+  ]}
+>
+  <h2>Datos públicos, fáciles de usar</h2>
+  <p>
+    Algunos de los mejores modelos del tiempo del mundo son de instituciones
+    públicas, y sus datos están abiertos a todos. Solo que no son fáciles de
+    leer. Vela y Tiempo es una forma simple y práctica de llegar a ellos: sin
+    suscripción, sin precio, sin nada que desbloquear.
+  </p>
+  <h2>Decide antes de soltar amarras</h2>
+  <p>
+    Abre la app, mira el viento, la lluvia y las olas de los próximos dos días y
+    decide si es un buen momento para salir. Eso es todo lo que hace.
+  </p>
+  <h2>Nada sobre ti</h2>
+  <ul>
+    <li>No recogemos, guardamos ni compartimos nada sobre ti</li>
+    <li>Sin cuenta, sin anuncios, sin estadísticas de uso, sin rastreo</li>
+    <li>Tu posición exacta se queda en tu dispositivo</li>
+    <li>
+      La app habla con un único servidor, solo para descargar el pronóstico de
+      toda la región a tu alrededor
+    </li>
+  </ul>
+  <p>
+    Los detalles están en la{" "}<a href="/es/sail-weather/privacy/"
+      >política de privacidad</a
+    >.
+  </p>
+  <h2>Fácil de leer en cubierta</h2>
+  <p>
+    Números grandes para el viento y la racha, con color según la fuerza.
+    Pantalla clara y de alto contraste para el sol, y oscura para la noche. Una
+    línea corta para cada cambio: cuándo sube el viento, cuándo rola, cuándo
+    llueve.
+  </p>
+  <h2>Lista cuando no hay señal</h2>
+  <p>
+    El mapa y el último pronóstico están en tu dispositivo, así que la app se
+    abre al instante, incluso sin internet. Se actualiza sola cuando hay
+    conexión y siempre muestra la antigüedad del pronóstico.
+  </p>
+  <h2>Al lado de tus cartas</h2>
+  <p>
+    En el iPad, tenla al lado de tu app de navegación. Vela y Tiempo trata solo
+    del tiempo: no tiene cartas, profundidades ni rutas.
+  </p>
+
+  <Fragment slot="after-ipad">
+    <h2>Dónde y cómo</h2>
+    <ul>
+      <li>Costas de Brasil, Estados Unidos (sin Alaska ni Hawái) y Europa</li>
+      <li>Viento, racha, lluvia, altura y período de las olas, hora a hora</li>
+      <li>
+        Alrededor de tu barco o en cualquier lugar de estas costas: mantén
+        pulsado el mapa
+      </li>
+      <li>Nudos, metros y milímetros</li>
+      <li>En español, inglés y portugués de Brasil</li>
+      <li>iPhone y iPad con iOS 26 o posterior</li>
+    </ul>
+    <h2>Conoce los límites</h2>
+    <p>
+      Un pronóstico es una estimación, y el mar puede estar distinto. El modelo
+      tiene un punto cada 9 km, más o menos, así que no ve bahías pequeñas ni
+      rachas locales, y las olas en aguas abrigadas pueden estar mal. La app te
+      ayuda a decidir, pero no puede decirte que es seguro salir: consulta
+      también los avisos oficiales.
+    </p>
+    <h2 id="how-it-works">Cómo funciona</h2>
+    <p>
+      Para los curiosos: todo lo que hay detrás del pronóstico es abierto, y
+      nuestro servidor solo guarda archivos.
+    </p>
+    <ol>
+      <li>
+        <strong>Datos abiertos.</strong> El ECMWF ejecuta sus modelos de tiempo y
+        de olas cuatro veces al día. Open-Meteo publica los resultados como datos
+        abiertos, en archivos que cubren todo el planeta.
+      </li>
+      <li>
+        <strong>Un pequeño programa en Go.</strong> Se ejecuta a horas fijas en GitHub
+        Actions, busca una pasada nueva y lee solo las partes necesarias de esos archivos.
+        Recorta las costas en regiones de 2 por 2 grados, con un punto cada 0,1 grados
+        y las próximas 72 horas.
+      </li>
+      <li>
+        <strong>Archivos públicos.</strong> El resultado son unos 400 archivos pequeños,
+        36 MB en total, guardados en Cloudflare R2. Una pasada nueva solo aparece
+        cuando todos sus archivos están allí.
+      </li>
+      <li>
+        <strong>La app.</strong> Descarga solo las regiones a tu alrededor, unos cientos
+        de kilobytes, y las guarda en tu dispositivo.
+      </li>
+    </ol>
+    <p>
+      Los archivos son públicos, sin clave ni registro:{" "}<a
+        href="https://sailweather-data.simplestcode.io/v1/index.json"
+        >index.json</a
+      >{" "}indica la última pasada. El programa y la descripción del formato
+      están en{" "}<a href="https://github.com/hesenger/sail-weather">GitHub</a
+      >, en inglés. Úsalos en tu proyecto y da crédito a Open-Meteo y al ECMWF.
+    </p>
+    <h2 id="support">Soporte</h2>
+    <p>
+      Preguntas, problemas o ideas:{" "}<a href="mailto:contact@simplestcode.io"
+        >contact@simplestcode.io</a
+      >
+    </p>
+    <h2>Créditos</h2>
+    <p>
+      Pronóstico del ECMWF, a través de los datos abiertos de{" "}<a
+        href="https://open-meteo.com/">Open-Meteo.com</a
+      >{" "}(CC BY 4.0), recortados para esta app por un{" "}<a
+        href="https://github.com/hesenger/sail-weather"
+        >programa de código abierto</a
+      >. Mapa: © colaboradores de{" "}<a
+        href="https://www.openstreetmap.org/copyright">OpenStreetMap</a
+      >{" "}(ODbL), por Protomaps.
+    </p>
+  </Fragment>
+</SailWeatherPage>
