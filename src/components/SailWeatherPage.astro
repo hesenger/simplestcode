@@ -16,10 +16,23 @@ type Props = {
 
 const { language, description, question, summary, alts } = Astro.props;
 const { name } = LANGUAGES[language];
-const googlePlay = {
-  en: { label: "Get it on Google Play", hl: "en" },
-  pt: { label: "Baixar no Google Play", hl: "pt_BR" },
-  es: { label: "Descargar en Google Play", hl: "es" },
+const googlePlay =
+  "https://play.google.com/store/apps/details?id=io.simplestcode.sailweather";
+// Without a country, Apple opens the store of the visitor.
+const appStore = "https://apps.apple.com/app/id6852300001";
+const stores = {
+  en: [
+    { label: "Download on the App Store", href: appStore },
+    { label: "Get it on Google Play", href: `${googlePlay}&hl=en` },
+  ],
+  pt: [
+    { label: "Baixar na App Store", href: appStore },
+    { label: "Baixar no Google Play", href: `${googlePlay}&hl=pt_BR` },
+  ],
+  es: [
+    { label: "Descargar en la App Store", href: appStore },
+    { label: "Descargar en Google Play", href: `${googlePlay}&hl=es` },
+  ],
 }[language];
 
 const images = import.meta.glob<{ default: ImageMetadata }>(
@@ -46,12 +59,18 @@ const phones = ["light", "hours", "dark", "offline"].map((shot, index) => ({
     <div>
       <p class="text-lg font-medium">{question}</p>
       <p class="text-foreground/70 mt-1">{summary}</p>
-      <a
-        href={`https://play.google.com/store/apps/details?id=io.simplestcode.sailweather&hl=${googlePlay.hl}`}
-        class="border-accent text-accent hover:bg-accent hover:text-accent-foreground mt-3 inline-block rounded-lg border px-4 py-2 font-medium"
-      >
-        {googlePlay.label}
-      </a>
+      <div class="mt-3 flex flex-wrap gap-3">
+        {
+          stores.map(store => (
+            <a
+              href={store.href}
+              class="border-accent text-accent hover:bg-accent hover:text-accent-foreground inline-block rounded-lg border px-4 py-2 font-medium"
+            >
+              {store.label}
+            </a>
+          ))
+        }
+      </div>
     </div>
   </div>
 

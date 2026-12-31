@@ -6,7 +6,7 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
   language="es"
   description="¿Este fin de semana es bueno para navegar? Viento, lluvia y olas alrededor de tu barco. Datos abiertos del tiempo, fáciles de usar: gratis, sin suscripción y sin recoger nada sobre ti."
   question="¿Este fin de semana es bueno para navegar?"
-  summary="Viento, lluvia y olas alrededor de tu barco, en iPhone, iPad y Android. Gratis. Próximamente en la App Store."
+  summary="Viento, lluvia y olas alrededor de tu barco, en iPhone, iPad y Android. Gratis."
   alts={[
     "Vela y Tiempo abierta en un iPhone, sobre la foto de la cubierta de un velero en una bahía en calma",
     "Viento y racha ahora, con el barco en el mapa",
@@ -35,7 +35,7 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
     <li>Tu posición exacta se queda en tu dispositivo</li>
     <li>
       La app habla con un único servidor, solo para descargar el pronóstico de
-      toda la región a tu alrededor
+      toda la región a tu alrededor y la lluvia medida en esa costa
     </li>
   </ul>
   <p>
@@ -46,9 +46,9 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
   <h2>Fácil de leer en cubierta</h2>
   <p>
     Números grandes para el viento y la racha, con color según la fuerza.
-    Pantalla clara y de alto contraste para el sol, y oscura para la noche. Una
-    línea corta para cada cambio: cuándo sube el viento, cuándo rola, cuándo
-    llueve.
+    Pantalla clara y de alto contraste para el sol, y oscura para la noche. En
+    Brasil y Estados Unidos, la lluvia de la hora actual es la medida, cuando
+    hay una medición cerca. La lluvia también tiene color según la fuerza.
   </p>
   <h2>Lista cuando no hay señal</h2>
   <p>
@@ -68,8 +68,12 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
       <li>Costas de Brasil, Estados Unidos (sin Alaska ni Hawái) y Europa</li>
       <li>Viento, racha, lluvia, altura y período de las olas, hora a hora</li>
       <li>
-        Alrededor de tu barco o en cualquier lugar de estas costas: mantén
-        pulsado el mapa
+        Lluvia medida ahora, por pluviómetros en Brasil y radares en Estados
+        Unidos
+      </li>
+      <li>
+        Alrededor de tu barco o en cualquier lugar de estas costas: búscalo por
+        su nombre o mantén pulsado el mapa
       </li>
       <li>Nudos, metros y milímetros</li>
       <li>En español, inglés y portugués de Brasil</li>
@@ -95,15 +99,20 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
         abiertos, en archivos que cubren todo el planeta.
       </li>
       <li>
-        <strong>Un pequeño programa en Go.</strong> Se ejecuta a horas fijas en GitHub
-        Actions, busca una pasada nueva y lee solo las partes necesarias de esos archivos.
-        Recorta las costas en regiones de 2 por 2 grados, con un punto cada 0,1 grados
-        y las próximas 72 horas.
+        <strong>Un pequeño programa en Go.</strong> Se ejecuta cada 10 minutos en
+        GitHub Actions, busca una pasada nueva y lee solo las partes necesarias de
+        esos archivos. Recorta las costas en regiones de 2 por 2 grados, con un punto
+        cada 0,1 grados y las próximas 72 horas.
       </li>
       <li>
-        <strong>Archivos públicos.</strong> El resultado son unos 400 archivos pequeños,
-        36 MB en total, guardados en Cloudflare R2. Una pasada nueva solo aparece
-        cuando todos sus archivos están allí.
+        <strong>Lluvia medida.</strong> Cada vez, el mismo programa lee la lluvia
+        de la última hora en los pluviómetros del CEMADEN, en la costa de Brasil,
+        y en los radares de la NOAA, en Estados Unidos.
+      </li>
+      <li>
+        <strong>Archivos públicos.</strong> El pronóstico ocupa unos 400 archivos
+        pequeños, 36 MB en total, guardados en Cloudflare R2. Una pasada nueva solo
+        aparece cuando todos sus archivos están allí.
       </li>
       <li>
         <strong>La app.</strong> Descarga solo las regiones a tu alrededor, unos cientos
@@ -116,7 +125,9 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
         >index.json</a
       >{" "}indica la última pasada. El programa y la descripción del formato
       están en{" "}<a href="https://github.com/hesenger/sail-weather">GitHub</a
-      >, en inglés. Úsalos en tu proyecto y da crédito a Open-Meteo y al ECMWF.
+      >, en inglés. Úsalos en tu proyecto y da crédito a Open-Meteo y al ECMWF
+      por el pronóstico, al CEMADEN por la lluvia en Brasil y a la NOAA por la
+      lluvia en Estados Unidos.
     </p>
     <h2 id="support">Soporte</h2>
     <p>
@@ -131,7 +142,8 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
       >{" "}(CC BY 4.0), recortados para esta app por un{" "}<a
         href="https://github.com/hesenger/sail-weather"
         >programa de código abierto</a
-      >. Mapa: © colaboradores de{" "}<a
+      >. Lluvia medida: red de monitoreo del CEMADEN/MCTI (Brasil) y datos de
+      radar de la NOAA (Estados Unidos). Mapa: © colaboradores de{" "}<a
         href="https://www.openstreetmap.org/copyright">OpenStreetMap</a
       >{" "}(ODbL), por Protomaps.
     </p>

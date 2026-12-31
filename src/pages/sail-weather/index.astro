@@ -6,7 +6,7 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
   language="en"
   description="Is this weekend good for sailing? Wind, rain and waves around your boat. Open weather data made easy: free, no subscription, and nothing about you is collected."
   question="Is this weekend good for sailing?"
-  summary="Wind, rain and waves around your boat, on iPhone, iPad and Android. Free. Coming soon to the App Store."
+  summary="Wind, rain and waves around your boat, on iPhone, iPad and Android. Free."
   alts={[
     "Sail Weather open on an iPhone, over a photo of a sailboat deck and a calm bay",
     "Wind and gust now, with the boat on the map",
@@ -37,7 +37,7 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
     <li>Your exact position stays on your device</li>
     <li>
       The app talks to a single server, only to download the forecast of the
-      whole region around you
+      whole region around you and the rain measured on that coast
     </li>
   </ul>
   <p>
@@ -48,8 +48,9 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
   <h2>Easy to read on deck</h2>
   <p>
     Big numbers for wind and gust, colored by strength. A bright, high contrast
-    screen for the sun and a dark one for the night. One short line for each
-    thing that changes: when the wind rises, when it turns, when it rains.
+    screen for the sun and a dark one for the night. In Brazil and the United
+    States, the rain of the current hour is the measured one when there is a
+    measurement nearby. Rain has a color for its strength too.
   </p>
 
   <h2>Ready when the signal is not</h2>
@@ -74,7 +75,12 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
       </li>
       <li>Wind, gust, rain, wave height and period, hour by hour</li>
       <li>
-        Around your boat, or anywhere on these coasts: touch and hold the map
+        Rain measured now, by rain gauges in Brazil and weather radars in the
+        United States
+      </li>
+      <li>
+        Around your boat, or anywhere on these coasts: search by name, or touch
+        and hold the map
       </li>
       <li>Knots, meters and millimeters</li>
       <li>In English, Spanish and Brazilian Portuguese</li>
@@ -101,13 +107,18 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
         the whole planet.
       </li>
       <li>
-        <strong>A small Go program.</strong> It runs on a schedule on GitHub Actions,
+        <strong>A small Go program.</strong> It runs every 10 minutes on GitHub Actions,
         looks for a new run and reads only the parts of those files it needs. It cuts
         the coasts into regions of 2 by 2 degrees, with a point every 0.1 degree and
         the next 72 hours.
       </li>
       <li>
-        <strong>Public files.</strong> The result is about 400 small files, 36 MB
+        <strong>Measured rain.</strong> Each time, the same program reads the rain
+        of the last hour from the gauges of CEMADEN, on the coast of Brazil, and from
+        the weather radars of NOAA, in the United States.
+      </li>
+      <li>
+        <strong>Public files.</strong> The forecast is about 400 small files, 36 MB
         in total, stored on Cloudflare R2. A new run only becomes visible when all
         of its files are there.
       </li>
@@ -125,7 +136,8 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
         " "
       }
       <a href="https://github.com/hesenger/sail-weather">GitHub</a>. Use them in
-      your own project, and credit Open-Meteo and ECMWF.
+      your own project, and credit Open-Meteo and ECMWF for the forecast,
+      CEMADEN for the rain in Brazil and NOAA for the rain in the United States.
     </p>
 
     <h2 id="support">Support</h2>
@@ -140,8 +152,9 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
       <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0), cut out for
       this app by an{" "}
       <a href="https://github.com/hesenger/sail-weather">open source program</a
-      >. Map data ©{" "}
-      <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
+      >. Measured rain: monitoring network of CEMADEN/MCTI (Brazil) and radar
+      data of NOAA (United States). Map data ©{" "}
+      <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>{" "}
       contributors (ODbL), by Protomaps.
     </p>
   </Fragment>

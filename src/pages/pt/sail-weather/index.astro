@@ -6,7 +6,7 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
   language="pt"
   description="Este fim de semana está bom para velejar? Vento, chuva e ondas em volta do seu barco. Dados abertos do tempo, fáceis de usar: grátis, sem assinatura e sem coletar nada sobre você."
   question="Este fim de semana está bom para velejar?"
-  summary="Vento, chuva e ondas em volta do seu barco, no iPhone, no iPad e no Android. Grátis. Em breve na App Store."
+  summary="Vento, chuva e ondas em volta do seu barco, no iPhone, no iPad e no Android. Grátis."
   alts={[
     "Vela e Tempo aberto em um iPhone, sobre a foto do convés de um veleiro em uma baía calma",
     "Vento e rajada agora, com o barco no mapa",
@@ -35,7 +35,7 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
     <li>Sua posição exata fica no seu aparelho</li>
     <li>
       O app fala com um único servidor, só para baixar a previsão de toda a
-      região em volta de você
+      região em volta de você e a chuva medida nessa costa
     </li>
   </ul>
   <p>
@@ -46,8 +46,9 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
   <h2>Fácil de ler no convés</h2>
   <p>
     Números grandes para vento e rajada, com cor conforme a força. Tela clara e
-    de alto contraste para o sol, e escura para a noite. Uma linha curta para
-    cada mudança: quando o vento sobe, quando vira, quando chove.
+    de alto contraste para o sol, e escura para a noite. No Brasil e nos Estados
+    Unidos, a chuva da hora atual é a medida, quando há medição por perto. A
+    chuva também tem cor conforme a força.
   </p>
   <h2>Pronto quando o sinal não está</h2>
   <p>
@@ -69,8 +70,12 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
       </li>
       <li>Vento, rajada, chuva, altura e período das ondas, hora a hora</li>
       <li>
-        Em volta do seu barco ou em qualquer lugar dessas costas: toque e segure
-        no mapa
+        Chuva medida agora, por pluviômetros no Brasil e radares nos Estados
+        Unidos
+      </li>
+      <li>
+        Em volta do seu barco ou em qualquer lugar dessas costas: busque pelo
+        nome ou toque e segure no mapa
       </li>
       <li>Nós, metros e milímetros</li>
       <li>Em português do Brasil, inglês e espanhol</li>
@@ -96,13 +101,18 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
         em arquivos que cobrem o planeta inteiro.
       </li>
       <li>
-        <strong>Um pequeno programa em Go.</strong> Ele roda em horários marcados
-        no GitHub Actions, procura uma rodada nova e lê só as partes necessárias desses
+        <strong>Um pequeno programa em Go.</strong> Ele roda a cada 10 minutos no
+        GitHub Actions, procura uma rodada nova e lê só as partes necessárias desses
         arquivos. Recorta as costas em regiões de 2 por 2 graus, com um ponto a cada
         0,1 grau e as próximas 72 horas.
       </li>
       <li>
-        <strong>Arquivos públicos.</strong> O resultado são cerca de 400 arquivos
+        <strong>Chuva medida.</strong> A cada vez, o mesmo programa lê a chuva da
+        última hora nos pluviômetros do CEMADEN, na costa do Brasil, e nos radares
+        da NOAA, nos Estados Unidos.
+      </li>
+      <li>
+        <strong>Arquivos públicos.</strong> A previsão ocupa cerca de 400 arquivos
         pequenos, 36 MB no total, guardados no Cloudflare R2. Uma rodada nova só aparece
         quando todos os seus arquivos estão lá.
       </li>
@@ -118,7 +128,8 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
       >{" "}lista a última rodada. O programa e a descrição do formato estão no{
         " "
       }<a href="https://github.com/hesenger/sail-weather">GitHub</a>, em inglês.
-      Use no seu projeto e dê crédito à Open-Meteo e ao ECMWF.
+      Use no seu projeto e dê crédito à Open-Meteo e ao ECMWF pela previsão, ao
+      CEMADEN pela chuva no Brasil e à NOAA pela chuva nos Estados Unidos.
     </p>
     <h2 id="support">Suporte</h2>
     <p>
@@ -133,7 +144,8 @@ import SailWeatherPage from "@/components/SailWeatherPage.astro";
       >{" "}(CC BY 4.0), recortados para este app por um{" "}<a
         href="https://github.com/hesenger/sail-weather"
         >programa de código aberto</a
-      >. Mapa: © colaboradores do{" "}<a
+      >. Chuva medida: rede de monitoramento do CEMADEN/MCTI (Brasil) e dados de
+      radar da NOAA (Estados Unidos). Mapa: © colaboradores do{" "}<a
         href="https://www.openstreetmap.org/copyright">OpenStreetMap</a
       >{" "}(ODbL), por Protomaps.
     </p>
