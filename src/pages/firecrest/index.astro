@@ -1,0 +1,161 @@
+---
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import lab from "@/assets/images/firecrest/lab.png";
+import config from "@/config";
+
+const repo = "https://github.com/hesenger/firecrestdb";
+---
+
+<Layout
+  title={`Firecrest | ${config.site.title}`}
+  description="An open source SQL database for programs written for SQL Server, without the license. Not ready for production yet."
+>
+  <Header />
+
+  <Breadcrumb />
+
+  <Main pageTitle="Firecrest">
+    <div class="mb-8">
+      <p class="text-lg font-medium">
+        A SQL database for programs written for SQL Server, without the license.
+      </p>
+      <p class="text-foreground/70 mt-1">
+        Open source, in one program and a folder. Not ready for production yet.
+      </p>
+      <a
+        href={repo}
+        class="border-accent text-accent hover:bg-accent hover:text-accent-foreground mt-3 inline-block rounded-lg border px-4 py-2 font-medium"
+      >
+        See it on GitHub
+      </a>
+    </div>
+
+    <div class="app-prose max-w-none">
+      <h2>Why it exists</h2>
+      <p>
+        Firecrest began as a study of how databases work inside: files, pages,
+        indexes, a log. It went further than I expected, and now it has a
+        practical goal: to take the place of SQL Server in production, for a
+        real business system that I work on.
+      </p>
+      <p>
+        With SQL Server, that system has cost more than 4,000 US dollars a
+        month, and with limited resources. The goal is to be comparable on the
+        same hardware. What was paid for the license can then buy better
+        hardware, and that is where it should win.
+      </p>
+
+      <h2>What it does today</h2>
+      <ul>
+        <li>
+          Programs connect with the SQL Server drivers that they already have,
+          and use its SQL: procedures, functions, temporary tables, windows,
+          transactions
+        </li>
+        <li>
+          Reads wait for no one, and a commit is on the disk before it is
+          confirmed
+        </li>
+        <li>
+          A statement that asks for too much memory goes to disk or ends with an
+          error, instead of taking the server with it
+        </li>
+        <li>
+          Two machines can keep the same data, and one takes over when the other
+          fails
+        </li>
+        <li>Encrypted backups, users with rights for each database, and TLS</li>
+      </ul>
+      <p>
+        It is not all of SQL Server, and it does not try to be. What is missing
+        gives an error, and what is different on purpose{" "}
+        <a href={`${repo}#where-it-differs-from-sql-server`}>is written down</a
+        >.
+      </p>
+
+      <h2>Trying to break it</h2>
+      <p>
+        The lab runs two nodes while clients move money between accounts. You
+        can kill a node, freeze it or cut it off, and then it checks that no
+        confirmed transfer was lost.
+      </p>
+      <Image
+        src={lab}
+        alt="The Firecrest lab: two nodes, the arbiter that decides who leads, and a chart of transfers that stops when node A is killed and goes on when node B takes over"
+        widths={[480, 960, 1200]}
+        sizes="(min-width: 768px) 736px, 95vw"
+        class="border-border h-auto w-full rounded-xl border"
+      />
+
+      <h2>How fast it is</h2>
+      <p>
+        I have not compared it with SQL Server yet. These are some measures
+        beside SQLite, with 1 million rows, on the same Mac, with the same
+        memory and the same guarantees on disk. All the answers were equal.
+      </p>
+      <table>
+        <thead>
+          <tr><th></th><th>Firecrest</th><th>SQLite</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Join 1 million sales with their customers</td>
+            <td>128 ms</td>
+            <td>634 ms</td>
+          </tr>
+          <tr>
+            <td>Insert 250,000 rows in one transaction</td>
+            <td>2.1 s</td>
+            <td>4.4 s</td>
+          </tr>
+          <tr>
+            <td>50 clients writing at once</td>
+            <td>6,139 per second</td>
+            <td>324 per second</td>
+          </tr>
+          <tr>
+            <td>One row by its key</td>
+            <td>0.080 ms</td>
+            <td>0.005 ms</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        SQLite wins the last one by far, because it runs inside the program and
+        has no connection to cross.
+      </p>
+
+      <h2>What is missing</h2>
+      <p>Before any real data goes into it, at least these have to happen:</p>
+      <ul>
+        <li>Blood gets to 1.0, or its cryptography and TLS are audited</li>
+        <li>
+          The tests of stability, floods and security pass whole, also on Linux
+        </li>
+        <li>Writes and speed are compared with a real SQL Server</li>
+        <li>A version reads the files of the one before it</li>
+      </ul>
+
+      <h2>Why Blood</h2>
+      <p>
+        Firecrest is written in{" "}
+        <a href="https://github.com/anomalyco/blood">Blood</a>, a new language.
+        It was partly the moment, and partly a test: I wanted to see what coding
+        agents can do in a language that they were not trained on, but that is
+        designed for agents to use. Nearly all of the code was written by
+        agents, and I decide what it has to do and how it has to behave.
+      </p>
+      <p>
+        The code is under the MIT license. Try it, read it, or tell me what
+        breaks: <a href={repo}>github.com/hesenger/firecrestdb</a>.
+      </p>
+    </div>
+  </Main>
+
+  <Footer />
+</Layout>

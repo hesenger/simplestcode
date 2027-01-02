@@ -96,6 +96,24 @@ const homePath = getRelativeLocaleUrl(locale, "");
         </span>
       </a>
     </section>
+
+    <section id="open-source" class="border-border border-t pt-8 pb-6">
+      <h2 class="text-2xl font-semibold tracking-wide">Open source</h2>
+      <a
+        href={getRelativeLocaleUrl(locale, "firecrest")}
+        class="group focus-outline mt-6 block"
+      >
+        <span
+          class="text-accent text-lg font-medium decoration-dashed underline-offset-4 group-hover:underline"
+        >
+          Firecrest
+        </span>
+        <span class="text-foreground/70 block">
+          A SQL database for programs written for SQL Server, without the
+          license. Not ready for production yet.
+        </span>
+      </a>
+    </section>
   </main>
   <Footer />
 </Layout>
